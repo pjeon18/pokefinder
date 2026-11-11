@@ -1,0 +1,149 @@
+/* ————————————————————————————————————————————————————————————————
+   Speed quiz design tokens. The language is PokéMAPs' "field guide,
+   turned up" (white page, very large M PLUS Rounded 1c, chunky
+   ink-outlined cards with a hard drop shadow), moved onto the cooler
+   neutral greys Paul prefers now that cream reads as AI.
+
+   Colour comes from the games: Poké Ball red for Daily, Great Ball
+   blue for Arcade, type colours on moves, stat colours by value, and
+   the overworld art (grass, trees, water) as scenery. The clock's
+   green and red mean time gained and time lost.
+   ———————————————————————————————————————————————————————————————— */
+:root {
+  --sq-page: #ffffff;
+  --sq-panel: #ffffff;
+  --sq-well: #f4f4f5;
+  --sq-line: #e7e7ea;
+  --sq-ink: #111112;
+
+  --sq-text: #111112;
+  --sq-text-2: #45454c;
+  --sq-text-3: #85858e;
+
+  --sq-accent: #0d7fbf;
+  --sq-good: #1ca35e;
+  /* the two mode colours, taken from the Poké Ball and the Great Ball */
+  --sq-red: #d63b2b;
+  --sq-red-deep: #b72c1d;
+  --sq-blue: #3466d0;
+  --sq-blue-deep: #2449a3;
+  --sq-grass: #7cc35a;
+  --sq-bad: #d94a4a;
+
+  --sq-radius: 18px;
+  --sq-radius-sm: 12px;
+  --sq-shadow: 0 4px 0 rgba(17, 17, 18, 0.92);
+
+  --sq-font: "M PLUS Rounded 1c", system-ui, sans-serif;
+  --sq-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--sq-page);
+  color: var(--sq-text);
+  font-family: var(--sq-font);
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+.label {
+  font-family: var(--sq-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sq-text-3);
+}
+
+.card {
+  background: var(--sq-panel);
+  border: 2.5px solid var(--sq-ink);
+  border-radius: var(--sq-radius);
+  box-shadow: var(--sq-shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 2.5px solid var(--sq-ink);
+  background: var(--sq-panel);
+  box-shadow: var(--sq-shadow);
+  font-family: var(--sq-font);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--sq-text);
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--sq-ink);
+  color: #fff;
+}
+
+.pixel {
+  image-rendering: pixelated;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sq-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Cel-shaded mode cards: hard-edged light and shadow bands like a Poké Ball
+   render, a highlight along the top edge and a darker lip at the bottom. */
+.cel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -10px 0 rgba(0, 0, 0, 0.14),
+    var(--sq-shadow);
+}
+.cel-red {
+  --cel-emblem: #ef7562;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(158deg, #e8573f 0 34%, var(--sq-red) 34% 70%, var(--sq-red-deep) 70% 100%);
+}
+.cel-blue {
+  --cel-emblem: #6b96ee;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(158deg, #4a7fe6 0 34%, var(--sq-blue) 34% 70%, var(--sq-blue-deep) 70% 100%);
+}
+.cel > * {
+  position: relative;
+  z-index: 1;
+}
+.cel-emblem {
+  position: absolute !important;
+  z-index: 0 !important;
+  right: -70px;
+  bottom: -90px;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+  /* One solid colour, so the ball reads the same across every shading band. */
+  color: var(--cel-emblem);
+}
