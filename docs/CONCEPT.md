@@ -64,8 +64,8 @@ for the current Pokémon cannot be picked again.
 The learnset is a list of level and move name in large type with a type pill,
 split into two columns when it runs past nine moves. A line at the top of the card says it is the Gen V moveset from Black 2 and White 2 (Paul asked for this so players know which game the moves come from). Base stats are six ink
 bars drawn on a 180 scale, with the number beside each bar and the total
-underneath. The evolution hint is written in sentences ("It evolves from
-Charmander at level 16."), with small sprites of the relatives. The silhouette
+underneath. The evolution hint is written in sentences that never name a relative ("It
+evolves at level 16 into" followed by a silhouette; see D17). The silhouette
 is the Black and White sprite filled solid ink.
 
 On desktop every hint card has a fixed place in a three-column grid, and cards
@@ -188,4 +188,17 @@ on the start screen and is the favicon, and the share string starts with
 "Try the PokéFinder game" button sits under its Hints card (at the bottom on a
 phone). The folder slug, the persist key `speed-quiz` and the rest of the
 design stay as they were. The game deploys from the `pokefinder` repo.
+
+## D17. The evolution hint shows relatives as silhouettes, never by name
+
+Decided 2026-11-11 by Paul. Naming the Pokémon it evolves from or into gave the
+answer away (Sentret's hint read "It evolves into Furret at level 15"). Each
+step now reads as the method first, then a black silhouette of the relative:
+"It evolves at level 15 into" followed by Furret's silhouette, or "It evolves at
+level 20 from" followed by Nincada's. The item icon still sits beside the
+method. Two method phrases were reworded so no name leaks through them:
+Shedinja's "when Nincada evolves" is now "at level 20 with a spare party slot",
+and items starting with a vowel take "an". Trade partners (Shelmet, Karrablast)
+and party requirements (Remoraid) are still named, because neither is the
+answer or the relative shown. This replaces the sentence form described in D6.
 

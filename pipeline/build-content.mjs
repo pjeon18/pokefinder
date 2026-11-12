@@ -212,11 +212,12 @@ function how(row) {
     parts.push(`with a ${itemName.get(num(row.trigger_item_id))}`);
     if (row.gender_id) parts.push(num(row.gender_id) === 1 ? "(female only)" : "(male only)");
   } else if (t === 4) {
-    parts.push("when Nincada evolves, if there is room in the party");
+    parts.push("at level 20 with a spare party slot");
   } else {
     parts.push("by a special method");
   }
-  return parts.join(" ");
+  // "a Upgrade" reads wrong; vowel-initial items take "an".
+  return parts.join(" ").replace(/\ba (?=[AEIOU])/g, "an ");
 }
 
 /** The icon shown beside an evolution method: the item it needs, or a Rare Candy for a level-up. */

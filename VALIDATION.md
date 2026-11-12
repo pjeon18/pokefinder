@@ -48,6 +48,17 @@ These were checked by hand in `pokemon.json` after the pipeline run:
 - All 649 Pokémon have a Black 2 and White 2 learnset and base stats. The
   pipeline fails the build if any are missing.
 
+## Addendum 2026-11-11: evolution hint without names (D17)
+
+- Sentret reads "It evolves at level 15 into" with Furret's silhouette; Shedinja
+  reads "It evolves at level 20 with a spare party slot from" with Nincada's;
+  Ninjask reads "It evolves at level 20 from"; Eevee lists its seven methods,
+  each with its stone icon where it has one and a silhouette. Checked by
+  screenshot at 1440 and 390.
+- No evolution method in the data contains the name of the Pokémon it belongs
+  to or of the relative it points at.
+- `npx tsc -b`, `npm run build` and `scripts/check.mjs` (40/40) pass.
+
 ## Not checked
 
 - I have not tested the game on a physical phone. The on-screen keyboard

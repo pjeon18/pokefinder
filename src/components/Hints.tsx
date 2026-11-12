@@ -124,17 +124,28 @@ export function Stats({ p }: { p: Pokemon }) {
   );
 }
 
-function Relative({ link, verb }: { link: EvoLink; verb?: string }) {
+/**
+ * One evolution step: how it happens, then the other Pokémon as a silhouette.
+ * The relative is never named, because its name would give the answer away.
+ */
+function Relative({ link, dir }: { link: EvoLink; dir: "from" | "into" }) {
   return (
-    <div className="flex items-center gap-3 py-2">
-      <img src={spriteStatic(link.id)} alt="" width={56} height={56} className="pixel w-14 h-14 -my-2 shrink-0" />
+    <div className="flex items-center gap-3 py-1">
       <p className="flex-1 text-[17px] leading-snug">
-        {verb && <>{verb} </>}
-        <strong className="font-black">{link.name}</strong> {link.how}.
+        It evolves {link.how ? <strong className="font-black">{link.how}</strong> : null} {dir}
       </p>
       {link.item && (
         <img src={itemIcon(link.item)} alt="" className="pixel w-12 h-12 shrink-0 -my-2" title={link.item.replace(/-/g, " ")} />
       )}
+      <img
+        src={spriteStatic(link.id)}
+        alt="A silhouette of a related Pokémon"
+        width={72}
+        height={72}
+        draggable={false}
+        className="pixel w-[72px] h-[72px] -my-3 shrink-0 select-none"
+        style={{ filter: "brightness(0)" }}
+      />
     </div>
   );
 }
@@ -146,21 +157,14 @@ export function Evolution({ p }: { p: Pokemon }) {
   return (
     <div className="flex flex-col gap-2">
       {p.from ? (
-        <Relative link={p.from} verb="It evolves from" />
+        <Relative link={p.from} dir="from" />
       ) : (
         <p className="text-[17px] text-[var(--sq-text-2)]">It does not evolve from another Pokémon.</p>
       )}
-      {p.into.length === 1 && <Relative link={p.into[0]} verb="It evolves into" />}
-      {p.into.length > 1 && (
-        <>
-          <p className="text-[17px] pt-1">It can evolve into {p.into.length} different Pokémon:</p>
-          <div className="flex flex-col">
-            {p.into.map((l) => (
-              <Relative key={l.id} link={l} />
-            ))}
-          </div>
-        </>
-      )}
+      {p.into.length > 1 && <p className="text-[17px] pt-1">It can evolve into {p.into.length} different Pokémon.</p>}
+      {p.into.map((l) => (
+        <Relative key={l.id} link={l} dir="into" />
+      ))}
       {p.from && p.into.length === 0 && (
         <p className="text-[17px] text-[var(--sq-text-2)]">It does not evolve any further.</p>
       )}
