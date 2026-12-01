@@ -2,9 +2,11 @@
 
 This is a free, fan-made speed quiz. A clock counts down while you name
 Pokémon from four hints that come in order: the level-up learnset, the base
-stats, the evolution, and the silhouette. A correct guess adds 10 seconds, and
-a wrong one costs 2 seconds and shows the next hint. Arcade mode runs until the
-clock does, and Daily mode gives everyone the same six Pokémon each day.
+stats, the evolution, and the silhouette. You start with 90 seconds. A correct
+guess adds 10 seconds, and a wrong one costs 5 seconds and shows the next hint.
+Arcade mode runs until the clock does, and Daily mode gives everyone the same
+six Pokémon each day. Past Dailies, below the start screen, show how you did on
+earlier days and let you play any day you missed.
 
 ## Setup
 

@@ -10,12 +10,12 @@ the behaviour.
 
 ## D1. The core rules (Paul's spec, 2026-11-11)
 
-A clock counts down from 60 seconds. Each Pokémon is described by four hints in
+A clock counts down from 90 seconds (60 until D18). Each Pokémon is described by four hints in
 a fixed order: its level-up learnset, its base stats, its evolution
 relationship, and its silhouette. The first hint shows straight away. A
 correct guess adds 10 seconds and moves to the next Pokémon. A wrong guess
-costs 2 seconds and reveals the next hint. Once all four hints are showing,
-each wrong guess still costs 2 seconds, and the player keeps guessing until
+costs 5 seconds (2 until D18) and reveals the next hint. Once all four hints
+are showing, each wrong guess still costs 5 seconds, and the player keeps guessing until
 they name the Pokémon or the clock runs out. The constants live at the top of
 `src/store/useGame.ts`.
 
@@ -184,7 +184,7 @@ here because the share text is clipboard text, not interface chrome.
 
 Decided 2026-11-11 by Paul. The game is called PokéFinder. The Poké Radar item sprite sits beside the title
 on the start screen and is the favicon, and the share string starts with
-"PokéFinder #N". PokéMAPs uses the Town Map item sprite the same way, and its
+"PokéFinder #N" (since D18 it names the date instead). PokéMAPs uses the Town Map item sprite the same way, and its
 "Try the PokéFinder game" button sits under its Hints card (at the bottom on a
 phone). The folder slug, the persist key `speed-quiz` and the rest of the
 design stay as they were. The game deploys from the `pokefinder` repo.
@@ -201,4 +201,23 @@ Shedinja's "when Nincada evolves" is now "at level 20 with a spare party slot",
 and items starting with a vowel take "an". Trade partners (Shelmet, Karrablast)
 and party requirements (Remoraid) are still named, because neither is the
 answer or the relative shown. This replaces the sentence form described in D6.
+
+## D18. A 90-second start, a 5-second miss, no Daily number, and past Dailies
+
+Decided 2026-12-01 by Paul. The clock now starts at 90 seconds, and a wrong
+guess costs 5 seconds instead of 2. A correct guess still adds 10.
+
+The Daily is no longer numbered. The card and the run header just say
+"Daily", the result screen says "today's Daily", and the share text names the
+date instead of a count ("PokéFinder Daily, Dec 1: 1:12.4 left"). Paul did
+not want a counter showing how long the game has been running. The puzzle
+number still drives the seed internally and still keys the saved results.
+
+Scrolling down the start screen now shows Past Dailies. Every day since launch
+is listed, newest first, by its date. A day you played shows your result and
+its six tiles. A day you missed shows six grey balls and a "Play this day"
+button, and it can be played once, under the same one-try rule as today. Six
+days show at first, and a button shows the older ones. A past day's run header
+reads "Daily, Nov 29", and its result screen names the date. The store refuses
+a day before launch or after today.
 

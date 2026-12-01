@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { byId, spriteAnimated, spriteStatic } from "../lib/content";
 import { fmtClock, HANG_IN, press, RISE, STAGGER } from "../lib/motion";
-import { msToNextPuzzle } from "../lib/seed";
+import { dayLong, msToNextPuzzle } from "../lib/seed";
 import { dailyShare, HINT_SQUARE_LEGEND } from "../lib/share";
-import { DAILY_COUNT, dailyQueue, useGame, type DailyRecord, type Run } from "../store/useGame";
+import { DAILY_COUNT, dailyQueue, todayPuzzle, useGame, type DailyRecord, type Run } from "../store/useGame";
 import { Field, HintBall } from "./Hints";
 import { Grass } from "./Scene";
 
@@ -92,6 +92,8 @@ export default function Result({ run }: { run: Run }) {
   const missed = run.status === "over" ? byId.get(run.queue[run.index]) : null;
   const wasQuitDuringReveal = run.status === "over" && run.solved.at(-1)?.id === run.queue[run.index];
   const rec = run.mode === "daily" && run.puzzle != null ? s.daily[run.puzzle] : null;
+  const isToday = rec != null && rec.puzzle === todayPuzzle(s.debug.dayOffset);
+  const dayName = rec == null ? "" : isToday ? "today's Daily" : `the Daily for ${dayLong(rec.puzzle)}`;
   const isBest =
     run.mode === "arcade" &&
     s.arcadeBest[0] &&
@@ -107,9 +109,13 @@ export default function Result({ run }: { run: Run }) {
           </motion.h1>
           <motion.p {...rise(1)} className="text-[20px] sm:text-[24px] text-[var(--sq-text-2)] mt-4">
             {rec.endMs != null
-              ? `You finished Daily #${rec.puzzle} with ${fmtClock(rec.endMs)} on the clock.`
-              : `The clock ran out on Daily #${rec.puzzle} after ${rec.solved.length} of ${DAILY_COUNT} Pokémon.`}{" "}
-            The next Daily starts in <span className="num font-bold text-[var(--sq-text)]">{countdown}</span>.
+              ? `You finished ${dayName} with ${fmtClock(rec.endMs)} on the clock.`
+              : `The clock ran out on ${dayName} after ${rec.solved.length} of ${DAILY_COUNT} Pokémon.`}
+            {isToday && (
+              <>
+                {" "}The next Daily starts in <span className="num font-bold text-[var(--sq-text)]">{countdown}</span>.
+              </>
+            )}
           </motion.p>
           <motion.div {...rise(2)} className="mt-10">
             <DailyTiles rec={rec} />

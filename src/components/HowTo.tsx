@@ -6,10 +6,10 @@ import { HintBall, HINT_TITLES } from "./Hints";
 export function HowToList() {
   return (
     <ul className="flex flex-col gap-3 text-[19px] sm:text-[20px] leading-snug text-[var(--sq-text-2)]">
-      <li>You start with 60 seconds.</li>
+      <li>You start with 90 seconds.</li>
       <li>Each Pokémon has four hints: its learnset, its base stats, its evolutions and its silhouette.</li>
       <li>A correct guess adds 10 seconds.</li>
-      <li>A wrong guess takes away 2 seconds and shows the next hint.</li>
+      <li>A wrong guess takes away 5 seconds and shows the next hint.</li>
       <li>Type a name and press Enter. Small spelling mistakes are fine.</li>
       <li>The pool is all {POKEMON.length} Pokémon from Gen 1 to Gen 5.</li>
       <li>Learnsets are the moves a Pokémon learns via level-up in Black 2 and White 2.</li>

@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { asset } from "../lib/assets";
 import { byId, spriteAnimated, spriteStatic, type Pokemon } from "../lib/content";
 import { hang, press } from "../lib/motion";
-import { DAILY_COUNT, REVEAL_MS, useGame, type Run } from "../store/useGame";
+import { DAILY_COUNT, REVEAL_MS, todayPuzzle, useGame, type Run } from "../store/useGame";
+import { dayShort } from "../lib/seed";
 import Clock from "./Clock";
 import { ForestBackdrop } from "./Scene";
 import GuessInput from "./GuessInput";
@@ -48,6 +49,7 @@ export default function RunScreen({ run }: { run: Run }) {
   }, [p.id, run.queue, run.index]);
 
   const daily = run.mode === "daily";
+  const today = todayPuzzle(useGame((s) => s.debug.dayOffset));
   return (
     <div className="relative min-h-[100dvh] flex flex-col">
       <ForestBackdrop />
@@ -57,7 +59,7 @@ export default function RunScreen({ run }: { run: Run }) {
           <div className="flex items-center justify-between gap-4">
             <div className="min-w-0 flex items-center gap-3 sm:gap-4 flex-wrap">
               <span className="text-[18px] sm:text-[22px] font-black whitespace-nowrap">
-                {daily ? `Daily #${run.puzzle}` : "Arcade"}
+                {daily ? (run.puzzle === today ? "Daily" : `Daily, ${dayShort(run.puzzle!)}`) : "Arcade"}
               </span>
               {daily ? (
                 <DailyProgress run={run} />
@@ -223,7 +225,7 @@ function QuitDialog({ daily, onCancel, onQuit }: { daily: boolean; onCancel: () 
         <p className="text-[26px] font-black leading-tight">Quit this run?</p>
         <p className="text-[17px] text-[var(--sq-text-2)] mt-3">
           {daily
-            ? "Today's Daily ends where it stands, and you cannot play it again until tomorrow's puzzle."
+            ? "This Daily ends where it stands, and you cannot play it again."
             : "The run ends here and is scored on the Pokémon you have named so far."}
         </p>
         <div className="flex gap-3 mt-6 justify-end">

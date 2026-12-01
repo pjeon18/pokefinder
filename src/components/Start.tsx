@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { asset } from "../lib/assets";
 import { spriteStatic } from "../lib/content";
 import { fmtClock, press } from "../lib/motion";
+import { dayLong } from "../lib/seed";
 import { DAILY_COUNT, dailyQueue, todayPuzzle, useGame } from "../store/useGame";
 import { DailyTiles, ShareButton, dailyHeadline, rise, useCountdown } from "./Result";
 import HowToModal, { HintLadder, HowToList } from "./HowTo";
@@ -19,6 +21,64 @@ function Emblem() {
         <circle cx="50" cy="50" r="13" />
       </g>
     </svg>
+  );
+}
+
+/** Every day before today, newest first. Played days show how you did; the rest can still be played. */
+function PastDailies({ today }: { today: number }) {
+  const s = useGame();
+  const [all, setAll] = useState(false);
+  const days = Array.from({ length: today - 1 }, (_, i) => today - 1 - i);
+  if (days.length === 0) return null;
+  const played = days.filter((d) => s.daily[d]).length;
+  const shown = all ? days : days.slice(0, 6);
+  return (
+    <motion.section {...rise(4)} className="mt-16 sm:mt-24">
+      <h2 className="text-[32px] sm:text-[40px] font-black leading-none">Past Dailies</h2>
+      <p className="text-[19px] sm:text-[20px] text-[var(--sq-text-2)] mt-4">
+        You have played {played} of the {days.length} earlier {days.length === 1 ? "day" : "days"}. Any day you missed can
+        still be played once.
+      </p>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+        {shown.map((d) => {
+          const rec = s.daily[d];
+          return (
+            <article key={d} className="card p-5 sm:p-6 flex flex-col">
+              <h3 className="text-[22px] sm:text-[24px] font-black leading-tight">{dayLong(d)}</h3>
+              {rec ? (
+                <>
+                  <p className="num text-[28px] font-black mt-3">{dailyHeadline(rec)}</p>
+                  <div className="mt-3">
+                    <DailyTiles rec={rec} names={false} />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="grid grid-cols-6 gap-2 mt-4" aria-hidden>
+                    {Array.from({ length: DAILY_COUNT }, (_, i) => (
+                      <span
+                        key={i}
+                        className="grid place-items-center aspect-square rounded-[var(--sq-radius-sm)] border-2 border-[var(--sq-ink)] bg-[var(--sq-well)]"
+                      >
+                        <img src={ball("poke-ball")} alt="" className="pixel w-[60%] h-[60%] opacity-40 grayscale" />
+                      </span>
+                    ))}
+                  </div>
+                  <motion.button {...press} className="btn mt-5 self-start" onClick={() => s.startDaily(d)}>
+                    Play this day
+                  </motion.button>
+                </>
+              )}
+            </article>
+          );
+        })}
+      </div>
+      {days.length > shown.length && (
+        <motion.button {...press} className="btn mt-8" onClick={() => setAll(true)}>
+          Show {days.length - shown.length} older {days.length - shown.length === 1 ? "day" : "days"}
+        </motion.button>
+      )}
+    </motion.section>
   );
 }
 
@@ -52,7 +112,7 @@ export default function Start() {
             className="card cel cel-red p-6 sm:p-8 flex flex-col text-white"
           >
             <Emblem />
-            <h2 className="text-[44px] sm:text-[56px] font-black leading-none">Daily #{puzzle}</h2>
+            <h2 className="text-[44px] sm:text-[56px] font-black leading-none">Daily</h2>
             {todays ? (
               <>
                 <p className="num text-[32px] sm:text-[40px] font-black mt-5">{dailyHeadline(todays)}</p>
@@ -84,8 +144,8 @@ export default function Start() {
                 <p className="text-[19px] sm:text-[20px] font-bold leading-snug mt-6 flex-1">
                   Everyone gets the same six Pokémon today. You get one try.
                 </p>
-                <motion.button {...press} className="btn mt-8 self-start" onClick={s.startDaily}>
-                  Play Daily #{puzzle}
+                <motion.button {...press} className="btn mt-8 self-start" onClick={() => s.startDaily()}>
+                  Play Daily
                 </motion.button>
               </>
             )}
@@ -130,8 +190,10 @@ export default function Start() {
           </motion.section>
         </div>
 
+        <PastDailies today={puzzle} />
+
         <div className="grid lg:grid-cols-[1fr_1fr] gap-x-16 gap-y-12 mt-16 sm:mt-24">
-          <motion.section {...rise(4)}>
+          <motion.section {...rise(5)}>
             <h2 className="text-[32px] sm:text-[40px] font-black leading-none">How to play</h2>
             <div className="mt-6">
               <HintLadder />
@@ -141,7 +203,7 @@ export default function Start() {
             </div>
           </motion.section>
 
-          <motion.section {...rise(5)}>
+          <motion.section {...rise(6)}>
             <h2 className="text-[32px] sm:text-[40px] font-black leading-none">Your best Arcade runs</h2>
             {s.arcadeBest.length === 0 ? (
               <p className="text-[19px] sm:text-[20px] text-[var(--sq-text-2)] mt-6">You have not played Arcade yet.</p>

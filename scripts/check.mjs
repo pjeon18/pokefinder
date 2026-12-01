@@ -92,7 +92,7 @@ async function run(width, height, tag) {
   await page.screenshot({ path: path.join(OUT, `${tag}-01-start.png`), fullPage: true });
 
   // ——— Daily ———
-  await page.getByRole("button", { name: /^Play Daily #/ }).click();
+  await page.getByRole("button", { name: /^Play Daily$/ }).click();
   await page.waitForTimeout(900);
   let s = await state(page);
   check(`${tag} daily starts with 6 queued and hint 1`, s.run.queue.length === 6 && s.run.hints === 1);
@@ -102,7 +102,7 @@ async function run(width, height, tag) {
   const wrongIds = [1, 4, 7, 25, 133].filter((id) => id !== ans);
   const cost = await typeGuess(page, names[wrongIds[0]]);
   s = await state(page);
-  check(`${tag} wrong guess costs 2s and shows hint 2`, s.run.hints === 2 && cost >= 2000 && cost < 2100, `${cost}ms`);
+  check(`${tag} wrong guess costs 5s and shows hint 2`, s.run.hints === 2 && cost >= 5000 && cost < 5100, `${cost}ms`);
 
   // A name it doesn't recognise costs nothing.
   const none = await typeGuess(page, "zzqqxx");
@@ -161,11 +161,19 @@ async function run(width, height, tag) {
   // One attempt per day.
   await page.getByRole("button", { name: "Back to the start" }).click();
   await page.waitForTimeout(900);
-  const playBtn = await page.getByRole("button", { name: /^Play Daily #/ }).count();
+  const playBtn = await page.getByRole("button", { name: /^Play Daily$/ }).count();
   check(`${tag} daily cannot be replayed`, playBtn === 0);
   await page.evaluate(() => window.quizStore.getState().startDaily());
   s = await state(page);
   check(`${tag} startDaily is a no-op once played`, s.run === null);
+  await page.evaluate(() => {
+    const g = window.quizStore.getState();
+    g.startDaily(g.debug.dayOffset + 9999);
+  });
+  s = await state(page);
+  check(`${tag} a future day cannot be started`, s.run === null);
+  check(`${tag} no Daily number anywhere`, !/Daily #|PokéFinder #/.test(await page.locator("body").innerText()));
+  check(`${tag} missed past days can be played`, (await page.getByRole("button", { name: "Play this day" }).count()) > 0);
   await page.screenshot({ path: path.join(OUT, `${tag}-07-start-after-daily.png`), fullPage: true });
 
   // Persistence across reload.
@@ -184,7 +192,7 @@ async function run(width, height, tag) {
   }
   await waitForStatus(page, "playing");
   s = await state(page);
-  const peakOk = s.run.peakMs >= s.run.bankMs && s.run.peakMs > 60_000;
+  const peakOk = s.run.peakMs >= s.run.bankMs && s.run.peakMs > 90_000;
   check(`${tag} arcade peak tracks the highest clock`, peakOk, `${s.run.peakMs}ms`);
   // Tab switch pauses the clock and hides the hints.
   await page.evaluate(() => window.quizStore.getState().pause());

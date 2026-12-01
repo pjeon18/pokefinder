@@ -48,7 +48,7 @@ the key `speed-quiz`) and Framer Motion.
 - `python3 -I pipeline/cut-scene.py` recuts the scenery from Pocket Tactics'
   tile sheets and recopies the ball sprites from PokéMAPs.
 - `node scripts/check.mjs shots` runs the end-to-end check at 1440 and 390,
-  with 40 assertions plus screenshots.
+  with 46 assertions plus screenshots.
 
 Before calling anything done, run `npx tsc -b`, `npm run build` and
 `scripts/check.mjs`, look at the screenshots, and update `VALIDATION.md` if

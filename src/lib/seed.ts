@@ -25,6 +25,19 @@ export function puzzleNumberFor(date: Date, offsetDays = 0): number {
   return Math.round((todayLocal - epochLocal) / DAY_MS) + 1 + offsetDays;
 }
 
+/** The local date a puzzle number belongs to. */
+export function dateForPuzzle(puzzle: number): Date {
+  const [y, m, d] = LAUNCH_EPOCH.split("-").map(Number);
+  return new Date(y, m - 1, d + puzzle - 1);
+}
+
+/** "Sunday, November 30" */
+export const dayLong = (puzzle: number) =>
+  dateForPuzzle(puzzle).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+/** "Nov 30" */
+export const dayShort = (puzzle: number) =>
+  dateForPuzzle(puzzle).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
 /** Deterministic pick of n distinct items, keyed by puzzle seed + salt. */
 export function seededPick<T>(seed: number, salt: number, items: T[], n: number): T[] {
   if (items.length === 0) return [];

@@ -16,9 +16,9 @@ import { persist } from "zustand/middleware";
 import { POOL_IDS } from "../lib/content";
 import { puzzleNumberFor, seededPick } from "../lib/seed";
 
-export const START_MS = 60_000;
+export const START_MS = 90_000;
 export const CORRECT_MS = 10_000;
-export const WRONG_MS = 2_000;
+export const WRONG_MS = 5_000;
 export const DAILY_COUNT = 6;
 export const REVEAL_MS = 1_500;
 const DAILY_SALT = 7;
@@ -72,7 +72,8 @@ interface State {
   seenHowTo: boolean;
   // actions
   closeHowTo: () => void;
-  startDaily: () => void;
+  /** Today by default; an earlier day from the past Dailies list. */
+  startDaily: (puzzle?: number) => void;
   startArcade: () => void;
   guess: (id: number) => "correct" | "wrong" | "ignored";
   tick: () => void;
@@ -175,8 +176,11 @@ export const useGame = create<State>()(
           set({ seenHowTo: true });
         },
 
-        startDaily() {
-          const puzzle = todayPuzzle(get().debug.dayOffset);
+        startDaily(which) {
+          const today = todayPuzzle(get().debug.dayOffset);
+          const puzzle = which ?? today;
+          // Any day from launch up to today; never a future one.
+          if (!Number.isInteger(puzzle) || puzzle < 1 || puzzle > today) return;
           const cur = get().run;
           // One attempt per day: an unfinished daily resumes; a finished one stays finished.
           if (get().daily[puzzle]) return;

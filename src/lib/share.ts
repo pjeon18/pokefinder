@@ -1,6 +1,7 @@
 import { fmtClock } from "./motion";
 import type { DailyRecord } from "../store/useGame";
 import { DAILY_COUNT } from "../store/useGame";
+import { dayShort } from "./seed";
 
 /** One square per Pokémon for how many hints it took. Emoji are fine here:
  * this is clipboard text, not interface chrome (same rule as PokéMAPs). */
@@ -19,7 +20,7 @@ export function dailyShare(rec: DailyRecord): string {
   ).join("");
   const head =
     rec.endMs != null
-      ? `PokéFinder #${rec.puzzle}: ${fmtClock(rec.endMs)} left`
-      : `PokéFinder #${rec.puzzle}: ${rec.solved.length} of ${DAILY_COUNT} before time ran out`;
+      ? `PokéFinder Daily, ${dayShort(rec.puzzle)}: ${fmtClock(rec.endMs)} left`
+      : `PokéFinder Daily, ${dayShort(rec.puzzle)}: ${rec.solved.length} of ${DAILY_COUNT} before time ran out`;
   return `${head}\n${squares}\n${location.origin}${location.pathname}`;
 }

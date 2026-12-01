@@ -19,7 +19,7 @@ the only warning is the bundle size, which comes from the inlined Pokémon data.
 | Requirement (Paul's spec) | How it was checked | Result |
 |---|---|---|
 | The first hint shows when a Pokémon appears. | A Daily starts with six queued and `hints === 1`. | Pass |
-| A wrong guess costs 2 seconds and shows the next hint. | The clock drops by 2.0 s across the Enter press, and `hints` goes to 2. | Pass |
+| A wrong guess costs 5 seconds and shows the next hint (2 before D18). | The clock drops by 5.0 s across the Enter press, and `hints` goes to 2. | Pass |
 | Hints stop at four, and wrong guesses still cost time. | A fifth wrong guess leaves `hints` at 4 and adds to the wrong list. | Pass |
 | A correct guess adds 10 seconds and moves on. | The clock rises by 10.0 s across the Enter press, and the status becomes `reveal`, then `playing` on the next Pokémon. | Pass |
 | The reveal costs no time. | The clock is stopped (`runningSince` is null) during the reveal. | Pass |
@@ -58,6 +58,18 @@ These were checked by hand in `pokemon.json` after the pipeline run:
 - No evolution method in the data contains the name of the Pokémon it belongs
   to or of the relative it points at.
 - `npx tsc -b`, `npm run build` and `scripts/check.mjs` (40/40) pass.
+
+## Addendum 2026-12-01: 90-second start, 5-second miss, past Dailies (D18)
+
+- `scripts/check.mjs` passes 46 of 46 at 1440 and 390. The new checks cover the
+  5-second miss, a future day being refused, no "Daily #" or "PokéFinder #"
+  text anywhere on the start screen, and "Play this day" buttons for missed
+  days. The arcade peak check now expects more than 90 seconds.
+- With two seeded past results, Past Dailies shows the finished day with its
+  time left and tiles, the day that ran out as "2 of 6" with the unreached
+  Pokémon faint, and every other day with grey balls and "Play this day".
+  Clicking the first one starts the missed day, and the header reads
+  "Daily, Nov 29". Checked by screenshot at 1440 and 390, with no page errors.
 
 ## Not checked
 
